@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast | Modern Glassmorphism Weather App</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Background decorative elements for glassmorphism enhancement -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <!-- SVG Sprite definitions for modern, vector icons -->
+  <svg style="display: none;">
+    <symbol id="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+    </symbol>
+    
+    <symbol id="icon-humidity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"></path>
+    </symbol>
+    
+    <symbol id="icon-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path>
+    </symbol>
+    
+    <symbol id="icon-pressure" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="6" x2="12" y2="12"></line>
+      <line x1="12" y1="12" x2="16" y2="14"></line>
+    </symbol>
+    
+    <symbol id="icon-feels-like" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+    </symbol>
+
+    <symbol id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+    </symbol>
+
+    <symbol id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+    </symbol>
+
+    <symbol id="icon-history" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+      <polyline points="3 3 3 8 8 8"></polyline>
+      <line x1="12" y1="7" x2="12" y2="12"></line>
+      <line x1="12" y1="12" x2="16" y2="14"></line>
+    </symbol>
+
+    <symbol id="icon-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </symbol>
+    
+    <symbol id="icon-alert-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+      <line x1="12" y1="9" x2="12" y2="13"></line>
+      <line x1="12" y1="17" x2="12.01" y2="17"></line>
+    </symbol>
+  </svg>
+
+  <div class="app-container">
+    <!-- Header: Title and controls -->
+    <header class="app-header">
+      <div class="brand">
+        <h1 class="app-title">SkyCast</h1>
+        <p class="app-subtitle">Atmospheric Intelligence</p>
+      </div>
+      
+      <div class="controls">
+        <!-- Temperature Unit Toggle -->
+        <button id="unit-toggle" class="btn-control toggle-control" title="Toggle °C / °F" aria-label="Toggle Temperature Unit">
+          <span class="unit-label active" id="unit-c">°C</span>
+          <span class="unit-divider">|</span>
+          <span class="unit-label" id="unit-f">°F</span>
+        </button>
+        
+        <!-- Dark/Light Theme Toggle -->
+        <button id="theme-toggle" class="btn-control icon-control" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          <svg class="icon icon-sun-display"><use href="#icon-sun"></use></svg>
+          <svg class="icon icon-moon-display" style="display: none;"><use href="#icon-moon"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Glassmorphic Card Container -->
+    <main class="main-card">
+      
+      <!-- Search Panel -->
+      <section class="search-section">
+        <form id="search-form" class="search-form">
+          <div class="input-wrapper">
+            <svg class="search-icon"><use href="#icon-search"></use></svg>
+            <input 
+              type="text" 
+              id="city-input" 
+              placeholder="Search for a city (e.g., Tokyo, Paris)..." 
+              autocomplete="off"
+              required 
+            />
+          </div>
+          <button type="submit" class="btn-search">Search</button>
+        </form>
+        
+        <!-- Quick/Recent Searches -->
+        <div class="history-container" id="history-container">
+          <div class="history-header">
+            <svg class="history-icon"><use href="#icon-history"></use></svg>
+            <span>Recent Searches:</span>
+          </div>
+          <div class="history-list" id="history-list">
+            <!-- Dynamically populated buttons -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Loader (Fetching State) -->
+      <div class="loader-container hidden" id="loader">
+        <div class="weather-loader">
+          <div class="cloud-icon-loader">
+            <!-- SVG Cloud loader animation -->
+            <svg viewBox="0 0 64 64" width="64" height="64" class="loader-svg">
+              <path d="M46 36.5a7.5 7.5 0 0 1-7.5 7.5h-21a10 10 0 0 1-3.6-19.3 11 11 0 0 1 19.8-3.2A7.5 7.5 0 0 1 46 36.5z" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" class="loader-cloud"></path>
+              <path d="M22 49v4" stroke="currentColor" stroke-width="4" stroke-linecap="round" class="rain-drop rain-1"></path>
+              <path d="M30 49v4" stroke="currentColor" stroke-width="4" stroke-linecap="round" class="rain-drop rain-2"></path>
+              <path d="M38 49v4" stroke="currentColor" stroke-width="4" stroke-linecap="round" class="rain-drop rain-3"></path>
+            </svg>
+          </div>
+          <p class="loader-text">Analyzing atmosphere...</p>
+        </div>
+      </div>
+
+      <!-- Welcome State (Empty state before search) -->
+      <div class="welcome-container" id="welcome-card">
+        <div class="welcome-graphic">
+          <svg viewBox="0 0 64 64" width="80" height="80">
+            <circle cx="32" cy="32" r="12" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="4 4" class="welcome-sun-ring"></circle>
+            <path d="M48 38.5a7.5 7.5 0 0 1-7.5 7.5h-25a8.5 8.5 0 0 1-2.6-16.6A9.5 9.5 0 0 1 31.4 19a7.5 7.5 0 0 1 16.6 4.5 7.5 7.5 0 0 1 0 15z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+        <h2>Welcome to SkyCast</h2>
+        <p>Enter a city name above or select a recent search to view real-time weather forecasts, humidity, wind conditions, and atmospheric details.</p>
+      </div>
+
+      <!-- Error State Card -->
+      <div class="error-container hidden" id="error-card">
+        <div class="error-icon-box">
+          <svg class="error-icon"><use href="#icon-alert-triangle"></use></svg>
+        </div>
+        <h3 id="error-title">Unable to Retrieve Data</h3>
+        <p id="error-message">We couldn't locate the specified city. Please check the spelling and try again.</p>
+        <button id="error-retry" class="btn-retry">Dismiss</button>
+      </div>
+
+      <!-- Weather Data View Container -->
+      <div class="weather-data-container hidden" id="weather-data-card">
+        
+        <!-- Primary Weather Card -->
+        <div class="weather-primary">
+          <div class="location-details">
+            <h2 id="city-name">London</h2>
+            <div class="date-badge">
+              <span id="country-badge">GB</span>
+              <span class="badge-dot">•</span>
+              <span id="current-time">Updated just now</span>
+            </div>
+            <div id="mode-badge" class="mode-badge">Mock Mode</div>
+          </div>
+          
+          <div class="weather-visual">
+            <div class="weather-icon-wrapper" id="weather-icon-dynamic">
+              <!-- Dynamically replaced with high quality CSS/SVG weather graphic -->
+            </div>
+            <div class="temperature-display">
+              <span class="temp-val" id="temp-value">15</span>
+              <span class="temp-deg" id="temp-unit-symbol">°C</span>
+            </div>
+            <div class="weather-condition" id="weather-desc">Overcast Clouds</div>
+          </div>
+        </div>
+
+        <!-- Detailed Metrics Grid -->
+        <div class="weather-metrics-grid">
+          
+          <!-- Metric: Feels Like -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <svg class="metric-icon"><use href="#icon-feels-like"></use></svg>
+              <span>Feels Like</span>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value" id="feels-like-value">14.8</span>
+              <span class="metric-unit" id="feels-like-unit">°C</span>
+            </div>
+            <div class="metric-footer">Thermal sensation</div>
+          </div>
+
+          <!-- Metric: Humidity -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <svg class="metric-icon"><use href="#icon-humidity"></use></svg>
+              <span>Humidity</span>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value" id="humidity-value">72</span>
+              <span class="metric-unit">%</span>
+            </div>
+            <div class="metric-progress-wrapper">
+              <div class="progress-bar" id="humidity-progress" style="width: 72%;"></div>
+            </div>
+            <div class="metric-footer" id="humidity-assessment">Normal moisture level</div>
+          </div>
+
+          <!-- Metric: Wind Speed -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <svg class="metric-icon"><use href="#icon-wind"></use></svg>
+              <span>Wind Speed</span>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value" id="wind-speed-value">4.1</span>
+              <span class="metric-unit">m/s</span>
+            </div>
+            <div class="metric-footer" id="wind-direction-text">Moderate breeze</div>
+          </div>
+
+          <!-- Metric: Pressure -->
+          <div class="metric-card">
+            <div class="metric-header">
+              <svg class="metric-icon"><use href="#icon-pressure"></use></svg>
+              <span>Pressure</span>
+            </div>
+            <div class="metric-body">
+              <span class="metric-value" id="pressure-value">1012</span>
+              <span class="metric-unit">hPa</span>
+            </div>
+            <div class="metric-footer" id="pressure-assessment">Normal atmospheric levels</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>SkyCast Weather Dashboard © 2026. Made with modern glassmorphism design.</p>
+    </footer>
+  </div>
+
+  <!-- Client JavaScript module -->
+  <script type="module" src="script.js"></script>
+</body>
+</html>
